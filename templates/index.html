@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agro-Qo'riqchi — O'zbekiston fermerlari uchun aqlli sug'orish, suvni tejash va barg salomatligini dastlabki tekshirish platformasi.">
+  <meta name="theme-color" content="#f4f8f2">
+  <title>Agro-Qo'riqchi | Smart Farming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=20261230-dark-select-1">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <nav class="navbar navbar-expand-lg app-navbar sticky-top">
+    <div class="container py-2">
+      <a class="navbar-brand brand-lockup" href="#home" aria-label="Agro-Qo'riqchi home">
+        <img src="/static/logo.jpg" alt="Agro-Qo'riqchi logo" class="brand-logo">
+        <span><strong>Agro-Qo'riqchi</strong><small data-i18n="brandTagline">Aqlli dehqonchilik • Barqaror kelajak</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#dashboard" data-i18n="navDashboard">Hududlar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#calculator" data-i18n="navCalculator">Suv kalkulyatori</a></li>
+          <li class="nav-item"><a class="nav-link" href="#doctor" data-i18n="navDoctor">Barg shifokori</a></li>
+          <li class="nav-item"><a class="nav-link" href="#eco-game" data-i18n="navGame">Eco-o‘yin</a></li>
+          <li class="nav-item">
+            <div class="language-switch" role="group" aria-label="Language">
+              <button type="button" class="lang-btn active" data-lang="uz" aria-pressed="true">UZ</button>
+              <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+              <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+          </li>
+          <li class="nav-item">
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch theme"><span id="themeIcon">☾</span></button>
+          </li>
+          <li class="nav-item" id="authNavItem">
+            <button id="authOpenButton" class="btn btn-eco auth-nav-button" type="button" data-bs-toggle="modal" data-bs-target="#authModal" data-i18n="authOpenButton">Kirish / Ro‘yxatdan o‘tish</button>
+          </li>
+          <li class="nav-item d-none" id="userNavItem">
+            <div class="auth-user-pill">
+              <span class="auth-user-avatar" aria-hidden="true">●</span>
+              <span class="auth-user-copy"><small data-i18n="authSignedInAs">Hisob</small><strong id="currentUserName">Fermer</strong></span>
+              <button id="logoutButton" class="btn btn-sm btn-outline-secondary auth-logout-button" type="button" data-i18n="authLogout">Chiqish</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="hero-section container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="eyebrow"><span class="pulse-dot"></span><span data-i18n="heroEyebrow">O‘zbekiston uchun aqlli agrotexnologiya</span></div>
+          <h1 data-i18n="heroTitle">Har tomchi suv — <em>kelajak</em> uchun.</h1>
+          <p class="hero-copy" data-i18n="heroText">Suv tanqisligiga qarshi aniqroq sug‘orish, ekin salomatligini kuzatish va hududiy xavflarni bir joyda boshqaring.</p>
+          <div class="d-flex flex-wrap gap-3 hero-actions">
+            <a class="btn btn-eco btn-lg" href="#calculator" data-i18n="heroCtaPrimary">Suvni hisoblash <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-glass btn-lg" href="#doctor" data-i18n="heroCtaSecondary">Bargni tekshirish</a>
+          </div>
+          <div class="hero-proof d-flex flex-wrap gap-4 mt-4">
+            <div><strong data-counter data-count="3">3</strong><span data-i18n="heroMetric1">til</span></div>
+            <div><strong data-counter data-count="14">14</strong><span data-i18n="heroMetric2">hudud</span></div>
+            <div><strong data-counter data-count="45" data-suffix="%">45%</strong><span data-i18n="heroMetric3">suv tejashgacha</span></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-visual glass-panel">
+            <div class="visual-topline"><span data-i18n="heroVisualLabel">SUVNI TEJASH MAQSADI</span><span class="status-pill"><i></i><span data-i18n="demoStatus">Demo</span></span></div>
+            <div class="water-orbit">
+              <div class="orbit-ring ring-a"></div><div class="orbit-ring ring-b"></div>
+              <div class="water-drop">◈</div>
+              <div class="orbit-leaf leaf-a">✦</div><div class="orbit-leaf leaf-b">✧</div>
+            </div>
+            <div class="visual-bottom">
+              <div><small data-i18n="heroVisualCaption">Aqlli tomchilatib sug‘orish</small><strong data-i18n="heroVisualValue">Ko‘proq hosil, kamroq isrof</strong></div>
+              <span class="visual-arrow">↗</span>
+            </div>
+          </div>
+          <a class="floating-note" href="#dashboard"><span class="note-icon">🌦️</span><span><strong data-i18n="floatTitle">Hududni kuzating</strong><small data-i18n="floatText">Yangilangan ob-havo va namlik</small></span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section-shell container">
+      <div class="section-heading row align-items-end g-3">
+        <div class="col-md-8">
+          <div class="section-kicker" data-i18n="dashboardKicker">HUDUDIY MONITORING</div>
+          <h2 data-i18n="dashboardTitle">Daladagi vaziyatga <em>nazorat</em>.</h2>
+          <p data-i18n="dashboardText">O‘zbekistonning 14 hududi bo‘yicha yangilanadigan ob-havo modeli va tuproq namligi bahosini ko‘ring. Bu dala sensori emas; qiymatlar hudud markazlari uchun meteorologik modeldan olinadi.</p>
+        </div>
+        <div class="col-md-4 dashboard-actions">
+          <span class="data-source-pill"><span class="source-dot"></span><span data-i18n="liveModelLabel">Open-Meteo model ma’lumoti</span></span>
+          <button id="refreshRegions" class="btn btn-glass btn-sm" type="button"><span class="refresh-icon" aria-hidden="true">↻</span><span data-i18n="refreshData">Yangilash</span></button>
+          <small id="dashboardUpdated" class="dashboard-updated" aria-live="polite" data-i18n="loadingRegions">Ma’lumot yuklanmoqda…</small>
+        </div>
+      </div>
+      <p class="dashboard-note" data-i18n="soilRiskNote">Namlik qiymati model bahosi, dala sensori emas. Tuproq turi bo‘yicha farq qiladi.</p>
+      <div id="regionCards" class="row g-3 mt-2" aria-live="polite">
+        <div class="col-12"><div class="loading-panel" data-i18n="loadingRegions">Hudud ma’lumotlari yuklanmoqda…</div></div>
+      </div>
+    </section>
+
+    <section id="calculator" class="section-shell container">
+      <div class="section-heading">
+        <div class="section-kicker" data-i18n="calculatorKicker">AQLLI SUG‘ORISH</div>
+        <h2 data-i18n="calculatorTitle">Suv sarfini <em>hisoblang</em>.</h2>
+        <p data-i18n="calculatorText">Ekin, hudud, tuproq va maydonni kiriting. Model an’anaviy bostirib sug‘orish va tomchilatib sug‘orish ssenariylarini solishtiradi.</p>
+      </div>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5">
+          <div class="glass-panel form-panel h-100">
+            <div class="panel-heading"><span class="panel-icon">⌁</span><div><h3 data-i18n="calculatorFormTitle">Maydon parametrlari</h3><small data-i18n="calculatorFormSub">Bir daqiqada taxminiy hisob</small></div></div>
+            <form id="waterForm" novalidate>
+              <div class="mb-3">
+                <label class="form-label" for="region" data-i18n="labelRegion">Hudud</label>
+                <select class="form-select" id="region" name="region" required>
+                  <option value="andijan" data-i18n="regionAndijan">Andijon</option>
+                  <option value="bukhara" data-i18n="regionBukhara">Buxoro</option>
+                  <option value="fergana" data-i18n="regionFergana">Farg‘ona</option>
+                  <option value="jizzakh" data-i18n="regionJizzakh">Jizzax</option>
+                  <option value="karakalpakstan" data-i18n="regionKarakalpakstan">Qoraqalpog‘iston Respublikasi</option>
+                  <option value="kashkadarya" data-i18n="regionKashkadarya">Qashqadaryo</option>
+                  <option value="khorezm" data-i18n="regionKhorezm">Xorazm</option>
+                  <option value="namangan" data-i18n="regionNamangan">Namangan</option>
+                  <option value="navoi" data-i18n="regionNavoi">Navoiy</option>
+                  <option value="samarkand" data-i18n="regionSamarkand">Samarqand</option>
+                  <option value="sirdarya" data-i18n="regionSirdarya">Sirdaryo</option>
+                  <option value="surkhandarya" data-i18n="regionSurkhandarya">Surxondaryo</option>
+                  <option value="tashkent_region" data-i18n="regionTashkentRegion">Toshkent viloyati</option>
+                  <option value="tashkent_city" data-i18n="regionTashkentCity">Toshkent shahri</option>
+                </select>
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-6 mb-3">
+                  <label class="form-label" for="crop" data-i18n="labelCrop">Ekin turi</label>
+                  <select class="form-select" id="crop" name="crop" required>
+                    <option value="cotton" data-i18n="cropCotton">Paxta</option>
+                    <option value="wheat" data-i18n="cropWheat">Bug‘doy</option>
+                    <option value="tomato" data-i18n="cropTomato">Pomidor</option>
+                    <option value="apple" data-i18n="cropApple">Olma bog‘i</option>
+                    <option value="maize" data-i18n="cropMaize">Makkajo‘xori</option>
+                    <option value="potato" data-i18n="cropPotato">Kartoshka</option>
+                    <option value="rice" data-i18n="cropRice">Sholi / guruch</option>
+                    <option value="grape" data-i18n="cropGrape">Uzumzor</option>
+                    <option value="onion" data-i18n="cropOnion">Piyoz</option>
+                    <option value="melon" data-i18n="cropMelon">Qovun / tarvuz</option>
+                    <option value="custom" data-i18n="customOption">Boshqa — o‘zim kiritaman</option>
+                  </select>
+                </div>
+                <div class="col-sm-6 mb-3">
+                  <label class="form-label" for="soil" data-i18n="labelSoil">Tuproq turi</label>
+                  <select class="form-select" id="soil" name="soil" required>
+                    <option value="sandy" data-i18n="soilSandy">Qumli</option>
+                    <option value="sandy_loam" data-i18n="soilSandyLoam">Qumoq-qumli</option>
+                    <option value="loamy" data-i18n="soilLoamy" selected>Qumoq</option>
+                    <option value="silt" data-i18n="soilSilt">Changli / allyuvial</option>
+                    <option value="clay" data-i18n="soilClay">Loy</option>
+                    <option value="saline" data-i18n="soilSaline">Sho‘rlangan</option>
+                    <option value="custom" data-i18n="customOption">Boshqa — o‘zim kiritaman</option>
+                  </select>
+                </div>
+              </div>
+              <div id="cropCustomWrap" class="mb-3 d-none">
+                <label class="form-label" for="cropCustomName" data-i18n="customCropLabel">Ekin nomi</label>
+                <input class="form-control" id="cropCustomName" name="crop_custom_name" type="text" maxlength="80" data-i18n-placeholder="customCropPlaceholder" placeholder="Masalan: no‘xat, kunjut…">
+                <div class="form-hint" data-i18n="customCropHint">Tizim nom bo‘yicha taxminiy koeffitsient tanlaydi; topilmasa umumiy qiymatdan foydalanadi.</div>
+              </div>
+              <div id="soilCustomWrap" class="mb-3 d-none">
+                <label class="form-label" for="soilCustomName" data-i18n="customSoilLabel">Tuproq tavsifi</label>
+                <input class="form-control" id="soilCustomName" name="soil_custom_name" type="text" maxlength="80" data-i18n-placeholder="customSoilPlaceholder" placeholder="Masalan: qumloq-sho‘rxok…">
+                <div class="form-hint" data-i18n="customSoilHint">Tizim tavsifdagi kalit so‘zlar asosida soddalashtirilgan taxmin qiladi.</div>
+              </div>
+              <div class="mb-4">
+                <label class="form-label" for="area" data-i18n="labelArea">Maydon (gektar)</label>
+                <div class="input-group eco-input-group"><input class="form-control" id="area" name="area" type="number" min="0.01" max="10000" step="0.01" value="1" required><span class="input-group-text">ha</span></div>
+                <div class="form-hint" data-i18n="areaHint">0.01 dan 10 000 gektargacha</div>
+              </div>
+              <button class="btn btn-eco w-100 btn-lg" type="submit"><span data-i18n="calculateButton">Suv sarfini hisoblash</span><span aria-hidden="true">→</span></button>
+              <p id="calculatorError" class="form-error mt-3 mb-0" role="alert"></p>
+            </form>
+            <p class="model-note mt-3" data-i18n="modelNote">Natija mavsum o‘rtasidagi taxminiy modeldir. Haqiqiy sug‘orish rejasi ET₀, ekin bosqichi, ob-havo, suv sifati va dala o‘lchovlari bilan aniqlashtirilishi kerak.</p>
+            <p class="model-note mt-2" data-i18n="customModelNote">Boshqa ekin va tuproq nomlari oddiy qoidalar asosida baholanadi, bu o‘qitilgan AI emas.</p>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="glass-panel result-panel h-100">
+            <div class="result-heading"><div><div class="section-kicker" data-i18n="resultKicker">HISOB NATIJASI</div><h3 data-i18n="resultTitle">Suv tejash taqqoslanishi</h3></div><span class="result-badge" id="resultState" data-i18n="waitingLabel">Kutilmoqda</span></div>
+            <div id="emptyResults" class="empty-results">
+              <div class="empty-icon">⌁</div>
+              <strong data-i18n="emptyTitle">Hisoblashga tayyormisiz?</strong>
+              <p data-i18n="emptyText">Chap tomondagi maydonlarni to‘ldiring va natijalarni shu yerda ko‘ring.</p>
+            </div>
+            <div id="waterResults" class="d-none">
+              <div class="savings-banner">
+                <div><span data-i18n="dailySaveLabel">Kunlik taxminiy tejash</span><strong id="savedLiters">—</strong><small id="savedPercent">—</small></div>
+                <div class="saving-drop">↓</div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-card"><span data-i18n="netNeedLabel">Ekinning sof ehtiyoji</span><strong id="netNeed">—</strong><small data-i18n="metricM3Day">m³ / kun</small></div>
+                <div class="metric-card"><span data-i18n="dripNeedLabel">Tomchilatib sug‘orish</span><strong id="dripNeed">—</strong><small data-i18n="metricM3Day">m³ / kun</small></div>
+              </div>
+              <div class="chart-wrap"><canvas id="waterChart" role="img" aria-label="Traditional and drip irrigation water comparison"></canvas></div>
+              <div class="salinity-note" id="salinityNote"><span class="salinity-icon">◎</span><div><strong id="salinityRisk">—</strong><p id="salinityAdvice" class="mb-0">—</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="doctor" class="section-shell container pb-5">
+      <div class="section-heading">
+        <div class="section-kicker" data-i18n="doctorKicker">O‘SIMLIK SALOMATLIGI</div>
+        <h2 data-i18n="doctorTitle">Bargga bir nazar — <em>dastlabki tekshiruv</em>.</h2>
+        <p data-i18n="doctorText">Barg rasmini yuklang. Tizim rang belgilarini tahlil qilib, ehtimoliy holat va umumiy parvarish tavsiyalarini beradi.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div id="dropZone" class="glass-panel upload-panel" tabindex="0" role="button" aria-label="Upload leaf image">
+            <input id="leafFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <div id="uploadPlaceholder" class="upload-placeholder">
+              <div class="upload-icon">↑</div>
+              <strong data-i18n="uploadTitle">Barg rasmini shu yerga tashlang</strong>
+              <span data-i18n="uploadOr">yoki fayl tanlash uchun bosing</span>
+              <small data-i18n="uploadFormats">JPG, PNG yoki WEBP • maksimal 8 MB</small>
+            </div>
+            <img id="leafPreview" class="leaf-preview d-none" alt="Selected leaf preview">
+            <div id="fileName" class="file-name d-none"></div>
+          </div>
+          <button id="analyzeButton" class="btn btn-eco btn-lg w-100 mt-3" type="button" disabled><span data-i18n="analyzeButton">Bargni tahlil qilish</span><span aria-hidden="true">→</span></button>
+          <p id="doctorError" class="form-error mt-2" role="alert"></p>
+        </div>
+        <div class="col-lg-6">
+          <div class="glass-panel diagnosis-panel h-100" aria-live="polite">
+            <div class="panel-heading"><span class="panel-icon doctor-icon">✧</span><div><h3 data-i18n="diagnosisTitle">AI barg shifokori</h3><small data-i18n="diagnosisSub">Rangga asoslangan dastlabki skrining</small></div></div>
+            <div id="doctorEmpty" class="doctor-empty"><span>✳</span><p data-i18n="doctorEmptyText">Rasm tanlang va tahlilni boshlang. Natija shu yerda paydo bo‘ladi.</p></div>
+            <div id="doctorResults" class="d-none">
+              <div class="diagnosis-status"><span class="diagnosis-pip"></span><div><small data-i18n="screeningResult">Dastlabki natija</small><strong id="diagnosisLabel">—</strong></div><span id="confidenceTag" class="confidence-tag">LOW</span></div>
+              <div class="treatment-block"><strong data-i18n="treatmentTitle">Tavsiya etiladigan keyingi qadamlar</strong><ol id="treatmentList"></ol></div>
+              <div class="diagnosis-disclaimer" id="diagnosisDisclaimer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="eco-game" class="section-shell container">
+      <div class="section-heading" data-reveal>
+        <div class="section-kicker" data-i18n="gameKicker">EKO-O‘YIN</div>
+        <h2 data-i18n="gameTitle">Eco-O‘yin: Suvni Asra!</h2>
+        <p data-i18n="gameText">Aqlli sug‘orish sensori bilan toza suv tomchilarini tuting, sho‘r va iflos tomchilardan qoching.</p>
+      </div>
+      <div class="glass-panel game-panel" data-reveal>
+        <div class="game-toolbar">
+          <div class="game-stat"><span data-i18n="gameScoreLabel">Ball</span><strong id="gameScore">0</strong></div>
+          <div class="game-stat"><span data-i18n="gameRecordLabel">Rekord</span><strong id="gameHighScore">0</strong></div>
+          <div class="game-stat"><span data-i18n="gameLivesLabel">Jon</span><strong id="gameLives">3</strong></div>
+          <button id="gameStartButton" class="btn btn-eco" type="button" data-i18n="gameStart">Boshlash</button>
+        </div>
+        <div class="game-canvas-shell">
+          <canvas id="gameCanvas" width="900" height="340" tabindex="0" role="img" aria-label="Smart Drop Catcher game. Move with your mouse or left and right arrow keys."></canvas>
+          <div class="game-overlay" id="gameOverlay">
+            <span class="game-overlay-icon">💧</span>
+            <strong data-i18n="gameReadyTitle">Tomchilarni tutishga tayyormisiz?</strong>
+            <p data-i18n="gameReadyText">Boshlash tugmasini bosing. Sichqoncha yoki ← → tugmalaridan foydalaning.</p>
+          </div>
+        </div>
+        <div class="game-footer">
+          <p id="gameStatus" class="game-status" aria-live="polite" data-i18n="gameReadyStatus">O‘yin boshlanishga tayyor.</p>
+          <span class="game-legend"><i class="legend-clean"></i><span data-i18n="gameCleanLegend">Toza suv: +10 ball</span><i class="legend-dirty"></i><span data-i18n="gameDirtyLegend">Sho‘r tomchi: −1 jon</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="journal" class="section-shell container pb-5">
+      <div class="section-heading" data-reveal>
+        <div class="section-kicker" data-i18n="journalKicker">FERMER KUNDALIGI</div>
+        <h2 data-i18n="journalTitle">Dala qaydlari <em>yo‘qolmaydi</em>.</h2>
+        <p data-i18n="journalText">Sug‘orish kuzatuvlari, dala eslatmalari yoki keyingi ish rejalaringizni yozing. Qaydlar ushbu brauzerda avtomatik saqlanadi.</p>
+      </div>
+      <div class="glass-panel journal-panel" data-reveal>
+        <label class="form-label" for="fieldNotes" data-i18n="journalLabel">Mening dala qaydlarim</label>
+        <textarea id="fieldNotes" class="form-control journal-textarea" rows="5" maxlength="10000" data-i18n-placeholder="journalPlaceholder" placeholder="Masalan: erta tongda namlikni tekshirish va tomchilatgichlarni ko‘rish…"></textarea>
+        <div class="journal-footer">
+          <small id="journalSaveStatus" data-i18n="journalAutoSave">Matn avtomatik saqlanadi. Uni kartochka sifatida qayd etish uchun “Qaydni saqlash” tugmasini bosing.</small>
+          <div class="journal-actions">
+            <button id="addJournalEntry" class="btn btn-eco btn-sm" type="button" data-i18n="journalAddEntry">Qaydni saqlash</button>
+            <button id="clearSavedData" class="btn btn-outline-secondary btn-sm" type="button" data-i18n="clearSavedData">Saqlangan ma’lumotlarni tozalash</button>
+          </div>
+        </div>
+        <div class="journal-entries-wrap mt-4">
+          <div class="journal-entries-heading">
+            <h3 data-i18n="journalEntriesTitle">Saqlangan dala qaydlari</h3>
+            <span class="journal-private-label" data-i18n="journalPrivate">Faqat sizga ko‘rinadi</span>
+          </div>
+          <div id="journalEntries" class="journal-entries" aria-live="polite">
+            <p class="journal-empty" data-i18n="journalEmpty">Hozircha saqlangan qaydlar yo‘q.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- Firebase Authentication modal. Firebase configuration is set in static/app.js. -->
+  <div class="modal fade auth-modal" id="authModal" tabindex="-1" aria-labelledby="authModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content auth-modal-content glass-panel">
+        <div class="modal-header">
+          <div>
+            <div class="section-kicker" data-i18n="authKicker">FERMER HISOBI</div>
+            <h2 class="modal-title fs-4 mt-1" id="authModalTitle" data-i18n="authTitle">Agro-Qo‘riqchi hisobingiz</h2>
+            <p class="auth-modal-subtitle mb-0" data-i18n="authSubtitle">Ma’lumotlaringizni qurilmalar o‘rtasida sinxronlang.</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="firebaseSetupNotice" class="auth-notice" role="status" data-i18n="authSetupNotice">Firebase sozlanmagan. static/app.js faylidagi firebaseConfig obyektiga loyihangiz sozlamalarini joylashtiring.</div>
+          <div id="authMessage" class="auth-message d-none" role="alert" aria-live="polite"></div>
+          <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+            <button id="authSignInTab" class="auth-tab active" type="button" role="tab" aria-selected="true" aria-controls="signInForm" data-auth-tab="signin" data-i18n="authSignInTab">Kirish</button>
+            <button id="authSignUpTab" class="auth-tab" type="button" role="tab" aria-selected="false" aria-controls="signUpForm" data-auth-tab="signup" data-i18n="authSignUpTab">Ro‘yxatdan o‘tish</button>
+          </div>
+
+          <form id="signInForm" class="auth-form" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="authSignInEmail" data-i18n="authEmail">Email</label>
+              <input id="authSignInEmail" class="form-control" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="authSignInPassword" data-i18n="authPassword">Parol</label>
+              <input id="authSignInPassword" class="form-control" type="password" autocomplete="current-password" required minlength="6">
+            </div>
+            <button class="btn btn-eco w-100" type="submit" data-i18n="authSignInSubmit">Kirish</button>
+          </form>
+
+          <form id="signUpForm" class="auth-form d-none" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="authFullName" data-i18n="authFullName">Ism va familiya</label>
+              <input id="authFullName" class="form-control" type="text" autocomplete="name" required maxlength="80">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="authRegion" data-i18n="authRegion">Hudud</label>
+              <select id="authRegion" class="form-select" required>
+                <option value="andijan" data-i18n="regionAndijan">Andijon</option>
+                <option value="bukhara" data-i18n="regionBukhara">Buxoro</option>
+                <option value="fergana" data-i18n="regionFergana">Farg‘ona</option>
+                <option value="jizzakh" data-i18n="regionJizzakh">Jizzax</option>
+                <option value="karakalpakstan" data-i18n="regionKarakalpakstan">Qoraqalpog‘iston Respublikasi</option>
+                <option value="kashkadarya" data-i18n="regionKashkadarya">Qashqadaryo</option>
+                <option value="khorezm" data-i18n="regionKhorezm">Xorazm</option>
+                <option value="namangan" data-i18n="regionNamangan">Namangan</option>
+                <option value="navoi" data-i18n="regionNavoi">Navoiy</option>
+                <option value="samarkand" data-i18n="regionSamarkand">Samarqand</option>
+                <option value="sirdarya" data-i18n="regionSirdarya">Sirdaryo</option>
+                <option value="surkhandarya" data-i18n="regionSurkhandarya">Surxondaryo</option>
+                <option value="tashkent_region" data-i18n="regionTashkentRegion">Toshkent viloyati</option>
+                <option value="tashkent_city" data-i18n="regionTashkentCity">Toshkent shahri</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="authSignUpEmail" data-i18n="authEmail">Email</label>
+              <input id="authSignUpEmail" class="form-control" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com">
+            </div>
+            <div class="mb-2">
+              <label class="form-label" for="authSignUpPassword" data-i18n="authPassword">Parol</label>
+              <input id="authSignUpPassword" class="form-control" type="password" autocomplete="new-password" required minlength="6">
+              <small class="auth-password-help" data-i18n="authPasswordHelp">Kamida 6 ta belgi.</small>
+            </div>
+            <button class="btn btn-eco w-100 mt-3" type="submit" data-i18n="authSignUpSubmit">Hisob yaratish</button>
+          </form>
+
+          <div class="auth-divider"><span data-i18n="authOr">yoki</span></div>
+          <button id="googleSignInButton" class="btn btn-glass w-100 google-auth-button" type="button">
+            <span class="google-g-mark" aria-hidden="true">G</span><span data-i18n="authGoogle">Google orqali kirish</span>
+          </button>
+          <p class="auth-privacy-note" data-i18n="authPrivacy">Parolingiz hech qachon Agro-Qo‘riqchi bazasida saqlanmaydi; autentifikatsiyani Firebase boshqaradi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+      <div class="footer-brand"><img src="/static/logo.jpg" alt="" width="28" height="28"><strong>Agro-Qo'riqchi</strong></div>
+      <p data-i18n="footerText">Suvni asrang. Hosilni himoya qiling. Kelajakni yetishtiring.</p>
+      <small>© <span id="yearNow"></span> Agro-Qo'riqchi · <span data-i18n="footerDemo">Coding competition demo</span></small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script type="module" src="/static/app.js?v=20261230-journal-2"></script>
+</body>
+</html>
