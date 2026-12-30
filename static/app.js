@@ -11,7 +11,13 @@ import {
 
 // Firebase Console → Project settings → Your apps → Firebase SDK setup.
 // Replace this placeholder with the web app configuration from your Firebase project.
-const firebaseConfig = { /* PASTE YOUR CONFIG HERE */ };
+const firebaseConfig = { apiKey: "AIzaSyAskeskf8n1V86AlWVrBPngH5ia11Kq-kE",
+  authDomain: "https://firebaseapp.com",
+  projectId: "agro-qoriqchi",
+  storageBucket: "agro-qoriqchi.firebasestorage.app",
+  messagingSenderId: "1088766426194",
+  appId: "1:1088766426194:web:f439106e3ab327646e338b",
+  measurementId: "G-0GTSG6E6ZF" };
 
 let firebaseAuth = null;
 let firestoreDb = null;
